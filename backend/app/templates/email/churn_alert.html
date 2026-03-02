@@ -1,0 +1,39 @@
+{% extends "email/base.html" %}
+{% block content %}
+<h1>⚠️ High Churn Risk Detected</h1>
+<p>A customer in your organization has been flagged as high-risk for churn.</p>
+
+<div class="metric-box">
+  <div class="metric-label">Customer</div>
+  <div class="metric-value" style="font-size: 18px;">{{ customer_name }}</div>
+</div>
+
+<table width="100%" cellpadding="0" cellspacing="0" style="margin: 16px 0;">
+  <tr>
+    <td width="50%">
+      <div class="metric-box">
+        <div class="metric-label">Risk Score</div>
+        <div class="metric-value" style="color: {% if risk_score >= 80 %}#ff4757{% elif risk_score >= 60 %}#ffa502{% else %}#ffa502{% endif %};">{{ risk_score }}</div>
+      </div>
+    </td>
+    <td width="50%">
+      <div class="metric-box">
+        <div class="metric-label">Monthly Revenue</div>
+        <div class="metric-value">${{ mrr }}</div>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<p><strong>Top Risk Factors:</strong></p>
+<ul style="color: #9095a3; font-size: 14px; padding-left: 20px;">
+  {% for factor, pct in factors.items() %}
+  <li style="margin-bottom: 4px;">{{ factor | replace('_', ' ') | title }}: {{ pct }}%</li>
+  {% endfor %}
+</ul>
+
+<div class="divider"></div>
+
+<p>We recommend taking immediate action to retain this account.</p>
+<a href="{{ dashboard_url }}" class="btn">View in Dashboard →</a>
+{% endblock %}

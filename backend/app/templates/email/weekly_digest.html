@@ -1,0 +1,53 @@
+{% extends "email/base.html" %}
+{% block content %}
+<h1>📊 Weekly Revenue Digest</h1>
+<p>Here's your weekly revenue intelligence summary for {{ org_name }}.</p>
+
+<table width="100%" cellpadding="0" cellspacing="0" style="margin: 16px 0;">
+  <tr>
+    <td width="50%">
+      <div class="metric-box">
+        <div class="metric-label">MRR</div>
+        <div class="metric-value">${{ mrr }}</div>
+      </div>
+    </td>
+    <td width="50%">
+      <div class="metric-box">
+        <div class="metric-label">Health Score</div>
+        <div class="metric-value" style="color: {% if health_grade in ['A+', 'A'] %}#2ed573{% elif health_grade == 'B' %}#ffa502{% else %}#ff4757{% endif %};">{{ health_grade }}</div>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<table width="100%" cellpadding="0" cellspacing="0" style="margin: 8px 0;">
+  <tr>
+    <td width="33%">
+      <div class="metric-box">
+        <div class="metric-label">At Risk</div>
+        <div class="metric-value" style="font-size: 18px; color: #ff4757;">{{ at_risk }}</div>
+      </div>
+    </td>
+    <td width="33%">
+      <div class="metric-box">
+        <div class="metric-label">Expansion</div>
+        <div class="metric-value" style="font-size: 18px; color: #2ed573;">${{ expansion }}</div>
+      </div>
+    </td>
+    <td width="33%">
+      <div class="metric-box">
+        <div class="metric-label">Recovery</div>
+        <div class="metric-value" style="font-size: 18px; color: #ffa502;">${{ recovery }}</div>
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if new_alerts > 0 %}
+<p style="margin-top: 16px;"><span class="badge badge-warning">{{ new_alerts }} new alerts</span> require your attention this week.</p>
+{% endif %}
+
+<div class="divider"></div>
+
+<a href="{{ dashboard_url }}" class="btn">View Full Dashboard →</a>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "email/base.html" %}
+{% block content %}
+<h1>Welcome to URANYS 🚀</h1>
+<p>Hi {{ first_name }},</p>
+<p>Welcome to URANYS — your revenue leakage intelligence platform. You're now set up to detect churn risk, recover failed payments, and identify expansion opportunities.</p>
+
+<div class="divider"></div>
+
+<p><strong>Next steps:</strong></p>
+<ol style="color: #9095a3; font-size: 14px; padding-left: 20px; line-height: 2;">
+  <li>Connect your Stripe account</li>
+  <li>Invite your revenue team</li>
+  <li>Review your first Revenue Risk Audit</li>
+</ol>
+
+<div class="divider"></div>
+
+<a href="{{ dashboard_url }}" class="btn">Get Started →</a>
+{% endblock %}

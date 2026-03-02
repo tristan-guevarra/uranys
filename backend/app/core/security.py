@@ -1,0 +1,94 @@
+"""
+URANYS Security Module
+JWT token management, password hashing, and authentication utilities.
+"""
+from datetime import datetime, timedelta, timezone
+from typing import Optional, Any, Union
+from jose import jwt, JWTError
+from passlib.context import CryptContext
+from app.core.config import settings
+
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+def hash_password(password: str) -> str:
+    return pwd_context.hash(password)
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return pwd_context.verify(plain_password, hashed_password)
+
+
+def create_access_token(
+    data: Optional[dict] = None,
+    subject: Optional[str] = None,
+    email: Optional[str] = None,
+    expires_delta: Optional[timedelta] = None,
+) -> str:
+    if data is not None:
+        to_encode = data.copy()
+    else:
+        to_encode = {}
+        if subject:
+            to_encode["sub"] = subject
+        if email:
+            to_encode["email"] = email
+
+    expire = datetime.now(timezone.utc) + (
+        expires_delta or timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
+    )
+    to_encode.update({"exp": expire, "type": "access"})
+    return jwt.encode(to_encode, settings.JWT_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+
+
+def create_refresh_token(
+    data: Optional[dict] = None,
+    subject: Optional[str] = None,
+    email: Optional[str] = None,
+) -> str:
+    if data is not None:
+        to_encode = data.copy()
+    else:
+        to_encode = {}
+        if subject:
+            to_encode["sub"] = subject
+        if email:
+            to_encode["email"] = email
+
+    expire = datetime.now(timezone.utc) + timedelta(days=settings.REFRESH_TOKEN_EXPIRE_DAYS)
+    to_encode.update({"exp": expire, "type": "refresh"})
+    return jwt.encode(to_encode, settings.JWT_REFRESH_SECRET_KEY, algorithm=settings.JWT_ALGORITHM)
+
+
+def decode_access_token(token: str) -> Optional[dict]:
+    try:
+        payload = jwt.decode(
+            token, settings.JWT_SECRET_KEY,
+            algorithms=[settings.JWT_ALGORITHM],
+        )
+        if payload.get("type") != "access":
+            return None
+        return payload
+    except JWTError:
+        return None
+
+
+def decode_refresh_token(token: str) -> Optional[dict]:
+    try:
+        payload = jwt.decode(
+            token, settings.JWT_REFRESH_SECRET_KEY,
+            algorithms=[settings.JWT_ALGORITHM],
+        )
+        if payload.get("type") != "refresh":
+            return None
+        return payload
+    except JWTError:
+        return None
+
+
+def decode_token(token: str) -> Optional[dict]:
+    """Generic token decode — tries access then refresh."""
+    result = decode_access_token(token)
+    if result is not None:
+        return result
+    return decode_refresh_token(token)

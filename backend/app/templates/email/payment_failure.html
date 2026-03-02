@@ -1,0 +1,29 @@
+{% extends "email/base.html" %}
+{% block content %}
+<h1>💳 Payment Failure Cluster</h1>
+<p>Multiple payment failures have been detected that require attention.</p>
+
+<div class="metric-box">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td width="33%">
+        <div class="metric-label">Failed Payments</div>
+        <div class="metric-value" style="color: #ff4757;">{{ failure_count }}</div>
+      </td>
+      <td width="33%">
+        <div class="metric-label">Total Amount</div>
+        <div class="metric-value">${{ total_amount }}</div>
+      </td>
+      <td width="33%">
+        <div class="metric-label">Recoverable</div>
+        <div class="metric-value" style="color: #2ed573;">${{ recoverable }}</div>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div class="divider"></div>
+
+<p>Review the payment recovery dashboard for retry strategies.</p>
+<a href="{{ dashboard_url }}" class="btn">Review Payments →</a>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin: 0; padding: 0; background: #08090c; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+    .card { background: #15171e; border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 32px; }
+    .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #3366ff, #1434e1); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px; }
+    .logo-text { font-size: 14px; font-weight: 700; letter-spacing: 0.15em; color: white; }
+    h1 { color: white; font-size: 22px; font-weight: 700; margin: 0 0 8px; }
+    p { color: #9095a3; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+    .btn { display: inline-block; background: linear-gradient(135deg, #1b45f5, #1434e1); color: white; padding: 12px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .metric-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 16px; margin: 8px 0; }
+    .metric-value { color: white; font-size: 24px; font-weight: 700; }
+    .metric-label { color: #6b6e7b; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+    .badge-danger { background: rgba(255,71,87,0.12); color: #ff4757; }
+    .badge-warning { background: rgba(255,165,2,0.12); color: #ffa502; }
+    .badge-success { background: rgba(46,213,115,0.12); color: #2ed573; }
+    .footer { text-align: center; padding: 24px 0; color: #50535f; font-size: 12px; }
+    .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 24px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="logo">
+        <div class="logo-icon">U</div>
+        <div class="logo-text">URANYS</div>
+      </div>
+      {% block content %}{% endblock %}
+    </div>
+    <div class="footer">
+      <p>&copy; {{ year }} URANYS · Revenue Leakage Intelligence</p>
+      <p style="margin-top: 8px;">
+        <a href="{{ unsubscribe_url }}" style="color: #50535f; text-decoration: underline;">Unsubscribe</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
